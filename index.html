@@ -1,53 +1,86 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora - Edvan-Pinheiro</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Web - Edvan Pinheiro</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display">
-            <span id="memory"> </span>
-            <div id="result">0</div>
-        </div>
-        <div class="buttons">
-            <button class="btn">MC</button>
-            <button class="btn">MR</button>
-            <button class="btn">M+</button>
-            <button class="btn">M-</button>
-            <button class="btn">MS</button>
-            <button class="btn">M^</button>
-            <button class="btn">%</button>
-            <button class="btn">CE</button>
-            <button class="btn">C</button>
-            <button class="btn">⌫</button>
-            <button class="btn">1/x</button>
-            <button class="btn">x²</button>
-            <button class="btn">√x</button>
-            <button class="btn">÷</button>
-            <button class="btn">7</button>
-            <button class="btn">8</button>
-            <button class="btn">9</button>
-            <button class="btn">×</button>
-            <button class="btn">4</button>
-            <button class="btn">5</button>
-            <button class="btn">6</button>
-            <button class="btn">-</button>
-            <button class="btn">3</button>
-            <button class="btn">+</button>
-            <button class="btn">1</button>
-            <button class="btn">2</button>
-            <button class="btn">±</button>
-            <button class="btn">0</button>
-            <button class="btn">,</button>
-            <button class="btn equal">=</button>
-            <button class="btn">10</button>
-            <button class="btn">100</button>
-            <button class="btn">1000</button>
-        </div>
-    </div>
-    <script src="script.js"></script>
+  <main class="calculator" aria-label="Calculadora Web">
+    <header class="calc-header">
+      <span class="calc-brand">Calculadora Web</span>
+      <span class="calc-mode-tag" id="calcStateTag">Pronta</span>
+    </header>
+
+    <section class="display" aria-label="Visor da calculadora">
+      <div class="display-top">
+        <span id="memory" class="memory-indicator" aria-live="polite"></span>
+        <div id="expression" class="expression-line" aria-live="polite"></div>
+      </div>
+      <div class="display-main">
+        <div id="result" class="result-value" aria-live="polite">0</div>
+      </div>
+    </section>
+
+    <section class="memory-row" aria-label="Funcoes de memoria">
+      <button type="button" class="btn btn-mem" data-action="mc" title="Limpar memoria (MC)">MC</button>
+      <button type="button" class="btn btn-mem" data-action="mr" title="Recuperar memoria (MR)">MR</button>
+      <button type="button" class="btn btn-mem" data-action="m-plus" title="Somar a memoria (M+)">M+</button>
+      <button type="button" class="btn btn-mem" data-action="m-minus" title="Subtrair da memoria (M-)">M-</button>
+      <button type="button" class="btn btn-mem" data-action="ms" title="Salvar na memoria (MS)">MS</button>
+      <button type="button" class="btn btn-mem" id="btnToggleHistory" data-action="m-toggle" aria-expanded="false" title="Historico e memoria (M^)">M^</button>
+    </section>
+
+    <section class="buttons" aria-label="Teclado da calculadora">
+      <button type="button" class="btn btn-op" data-action="percent" aria-label="Porcentagem">%</button>
+      <button type="button" class="btn btn-util" data-action="ce" aria-label="Limpar entrada atual">CE</button>
+      <button type="button" class="btn btn-util" data-action="clear" aria-label="Limpar tudo">C</button>
+      <button type="button" class="btn btn-util" data-action="backspace" aria-label="Apagar ultimo digito">⌫</button>
+
+      <button type="button" class="btn btn-sci" data-action="inv" aria-label="Inverso um sobre x">1/x</button>
+      <button type="button" class="btn btn-sci" data-action="sq" aria-label="Elevado ao quadrado">x²</button>
+      <button type="button" class="btn btn-sci" data-action="sqrt" aria-label="Raiz quadrada">√x</button>
+      <button type="button" class="btn btn-op" data-op="÷" aria-label="Dividir">÷</button>
+
+      <button type="button" class="btn btn-num" data-digit="7">7</button>
+      <button type="button" class="btn btn-num" data-digit="8">8</button>
+      <button type="button" class="btn btn-num" data-digit="9">9</button>
+      <button type="button" class="btn btn-op" data-op="×" aria-label="Multiplicar">×</button>
+
+      <button type="button" class="btn btn-num" data-digit="4">4</button>
+      <button type="button" class="btn btn-num" data-digit="5">5</button>
+      <button type="button" class="btn btn-num" data-digit="6">6</button>
+      <button type="button" class="btn btn-op" data-op="-" aria-label="Subtrair">-</button>
+
+      <button type="button" class="btn btn-num" data-digit="1">1</button>
+      <button type="button" class="btn btn-num" data-digit="2">2</button>
+      <button type="button" class="btn btn-num" data-digit="3">3</button>
+      <button type="button" class="btn btn-op" data-op="+" aria-label="Somar">+</button>
+
+      <button type="button" class="btn btn-num" data-action="sign" aria-label="Inverter sinal">±</button>
+      <button type="button" class="btn btn-num" data-digit="0">0</button>
+      <button type="button" class="btn btn-num" data-action="decimal" aria-label="Virgula decimal">,</button>
+      <button type="button" class="btn equal" data-action="equal" aria-label="Calcular resultado">=</button>
+    </section>
+
+    <section class="quick-row" aria-label="Atalhos rapidos de potencia de dez">
+      <button type="button" class="btn btn-quick" data-quick="10">10</button>
+      <button type="button" class="btn btn-quick" data-quick="100">100</button>
+      <button type="button" class="btn btn-quick" data-quick="1000">1000</button>
+    </section>
+
+    <section class="history-drawer" id="historyDrawer" hidden aria-label="Historico de calculos e memoria">
+      <div class="history-head">
+        <strong>Historico recente</strong>
+        <button type="button" class="history-clear-btn" id="btnClearHistory">Limpar historico</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <span class="history-empty">Nenhum calculo registrado ainda.</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
